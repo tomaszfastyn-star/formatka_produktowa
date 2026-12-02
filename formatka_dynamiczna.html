@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Specification Sheet / Formatka specyfikacji produktu — Dambat</title>
+<style>
+  *{box-sizing:border-box;}
+  body{font-family:Arial,"Myriad Pro",Helvetica,sans-serif;color:#222;margin:0;padding:0 0 60px;background:#f5f5f5;}
+  .wrap{max-width:1000px;margin:0 auto;background:#fff;}
+  header{background:#2f2f2f;color:#fff;padding:26px 32px;border-bottom:5px solid #FF4D00;}
+  header h1{margin:0 0 4px;font-size:21px;}
+  header p{margin:0;font-size:13px;color:#ccc;}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;padding:22px 32px;border-bottom:1px solid #e0e0e0;}
+  .meta label{display:block;font-size:12px;font-weight:bold;color:#555;margin-bottom:3px;}
+  .meta input{width:100%;padding:7px 9px;border:1px solid #bbb;border-radius:4px;font-size:13px;}
+  .typebox{padding:22px 32px;border-bottom:1px solid #e0e0e0;background:#fafafa;}
+  .typebox label{display:block;font-size:13px;font-weight:bold;color:#333;margin-bottom:8px;}
+  .typebox select{width:100%;max-width:440px;padding:10px 12px;border:2px solid #FF4D00;border-radius:5px;font-size:15px;background:#fff;}
+  .intro{padding:16px 32px;font-size:12.5px;color:#444;line-height:1.5;}
+  table{width:100%;border-collapse:collapse;}
+  th{background:#2f2f2f;color:#fff;font-size:12px;text-align:left;padding:9px 10px;}
+  td{border:1px solid #ddd;padding:5px 8px;font-size:12.5px;vertical-align:middle;}
+  td.attr{width:40%;color:#333;}
+  td.val{width:30%;}
+  td.unit{width:14%;color:#777;font-size:11.5px;}
+  td.note{width:16%;}
+  td input[type=text]{width:100%;border:none;padding:5px;font-size:12.5px;background:transparent;}
+  td input[type=text]:focus{outline:2px solid #FF4D00;background:#fff8f3;}
+  td select{width:100%;border:1px solid #ccc;border-radius:3px;padding:4px;font-size:12px;background:#fff;}
+  td input[type=file]{font-size:11px;}
+  tr.type-row td{background:#FF4D00;color:#fff;font-weight:bold;font-size:14px;padding:9px 10px;}
+  tr.type-row td small{font-weight:normal;color:#ffe2d4;}
+  tr.cat-row td{background:#3f3f3f;color:#fff;font-weight:bold;font-size:12px;padding:6px 10px;letter-spacing:.3px;}
+  tr.cat-row td small{font-weight:normal;color:#bbb;}
+  tr.note-row td{background:#fff6f0;color:#7a3a12;font-size:11.5px;line-height:1.45;padding:8px 10px;border-left:3px solid #FF4D00;}
+  tr.note-row td .en{color:#a5734f;font-style:italic;}
+  td.mode-cell{white-space:nowrap;}
+  td.mode-cell .qh{font-weight:bold;color:#FF4D00;font-size:12px;margin-right:3px;}
+  td.mode-cell .qhu{color:#999;font-size:10.5px;margin:0 10px 0 3px;}
+  td.mode-cell input{width:32%;display:inline-block;border:1px solid #ccc;border-radius:3px;padding:4px;}
+  tr:nth-child(even):not(.type-row):not(.cat-row):not(.note-row) td{background:#fafafa;}
+  .radio-cell label{margin-right:14px;font-size:12.5px;cursor:pointer;}
+  .actions{padding:22px 32px;text-align:right;}
+  button{background:#FF4D00;color:#fff;border:none;padding:11px 22px;font-size:14px;border-radius:5px;cursor:pointer;margin-left:8px;}
+  button.sec{background:#2f2f2f;}
+  footer{background:#2f2f2f;color:#aaa;font-size:11px;padding:16px 32px;}
+  .hidden{display:none;}
+  @media print{
+    body{background:#fff;}
+    .actions{display:none !important;}
+    .typebox select{display:none;}
+    .typebox::after{content:attr(data-selected);font-size:16px;font-weight:bold;color:#FF4D00;}
+    td input[type=text],td select{border:none;border-bottom:1px solid #ccc;}
+    tr.cat-row td{background:#3f3f3f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    tr.type-row td{background:#FF4D00 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .filecell-hint,.filecell-input{display:none !important;}
+    .filecell .filepreview:empty{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Product Specification Sheet / Formatka specyfikacji produktu</h1>
+    <p>Dambat Group · IBO · IBO ITALY · IPRO · DRENO</p>
+  </header>
+
+  <div class="meta">
+    <div><label>Manufacturer / Nazwa producenta</label><input type="text"></div>
+    <div><label>Contact person / Osoba kontaktowa</label><input type="text"></div>
+    <div><label>Order no. / Numer zamówienia</label><input type="text"></div>
+    <div><label>Date / Data</label><input type="text"></div>
+    <div><label>Product model / Model / Typ produktu</label><input type="text" id="model"></div>
+    <div><label>Barcode / EAN / Kod kreskowy</label><input type="text"></div>
+  </div>
+
+  <div class="typebox" id="typebox" data-selected="">
+    <label>Product type / Rodzaj produktu</label>
+    <select id="ptype" onchange="render()">
+      <option value="">— select / wybierz —</option>
+      <option value="surface">Surface pumps / Pompy powierzchniowe</option>
+      <option value="circulation">Circulation pumps / Pompy obiegowe</option>
+      <option value="deepwell">Deep well pumps / Pompy głębinowe</option>
+      <option value="submersible">Submersible pumps / Pompy zatapialne</option>
+      <option value="sanitary">Sanitary pumps (WC) / Pompy sanitarne (toaletowe)</option>
+      <option value="tank">Tanks / Zbiorniki (przeponowe)</option>
+      <option value="actuatorvalve">Valves with actuators / Zawory z siłownikami</option>
+      <option value="thermovalve">Thermostatic valves / Zawory termostatyczne</option>
+      <option value="filterunit">Filters / separators / sludge traps — Filtry, separatory, osadniki</option>
+      <option value="enginepump">Engine-driven pumps / Motopompy</option>
+      <option value="poolpump">Pool pumps / Pompy basenowe</option>
+      <option value="oilpump">Oil pumps / Pompy olejowe</option>
+      <option value="flowswitch">Flow switches / Wyłączniki przepływowe</option>
+      <option value="noflowswitch">No-flow switches / Wyłączniki bez przepływu</option>
+      <option value="inverter">Pump inverters / Falowniki do pomp</option>
+    </select>
+  </div>
+
+  <div class="intro">
+    Selecting a product type reveals the relevant parameter set. Please complete the fields applicable to the item; mark the rest "n/a". Column <b>Value</b> — the data, <b>Unit</b> — unit of measure, <b>Notes</b> — comments / reference standard / deviations.<br>
+    <i style="color:#888;">Po wyborze rodzaju produktu pojawi się odpowiedni zestaw parametrów. Prosimy wypełnić pola mające zastosowanie; pozostałe oznaczyć „n/d”.</i>
+  </div>
+
+  <table id="spec" class="hidden">
+    <thead>
+      <tr>
+        <th>Attribute / Parametr</th>
+        <th>Value / Wartość</th>
+        <th>Unit / Jednostka</th>
+        <th>Notes / Uwagi</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="actions hidden" id="actions">
+    <button class="sec" onclick="printDoc()">Drukuj / Zapisz jako PDF</button>
+    <button onclick="exportCSV()">Eksportuj do CSV</button>
+  </div>
+
+  <footer>DAMBAT Jastrzębski S.K.A. · Order control specification sheet / Formatka kontroli zamówienia</footer>
+</div>
+
+<script>
+// Field builders
+// F: free text with unit hint | YN: Tak/Nie radio | SEL: dropdown of options | FILE: upload
+function F(pl,en,unit){return {t:"text",pl,en,unit:unit||""};}
+function YN(pl,en){return {t:"radio",pl,en,unit:""};}
+function SEL(pl,en,opts,unit){return {t:"select",pl,en,opts,unit:unit||""};}
+function FILE(pl,en){return {t:"file",pl,en,unit:""};}
+// Category header inside a type
+function CAT(pl,en){return {t:"cat",pl,en};}
+// Row with two value inputs side by side: Q (m³/h) and H (m) — for speed/mode curves
+function MODE(n){return {t:"mode",pl:"Bieg / Tryb "+n,en:"Speed / Mode "+n,unit:"m³/h · m"};}
+// Explanatory note spanning the whole row
+function NOTE(pl,en){return {t:"note",pl,en};}
+
+const SEAL = ["Graphite/Ceramic","Graphite/SiC","SiC/SiC"];
+const IECLASS = ["IE1","IE2","IE3","IE4","IE5"];
+const OILPUMPTYPE = ["Gear / Zębata","Vane / Łopatkowa","Impeller / Wirnikowa","Diaphragm / Membranowa"];
+const GROUPTYPE = ["With mixing valve / Z mieszaczem","Without mixing valve / Bez mieszacza"];
+const MIXVALVE = ["3-way / 3-drogowy","4-way / 4-drogowy"];
+const ENGINETYPE = ["4-stroke / 4-suw","2-stroke / 2-suw"];
+const FUEL = ["Petrol / Benzyna","Diesel / Olej napędowy"];
+const STARTING = ["Recoil (manual) / Ręczny linkowy","Electric / Elektryczny","Recoil + electric / Linkowy + elektryczny"];
+const GASKET = ["NBR","EPDM"];
+const MEMBRANE_TYPE = ["Fixed membrane / Membrana stała","Replaceable membrane / Membrana wymienna"];
+const MEMBRANE_MAT = ["NBR","EPDM","Butyl"];
+const SEAL_SAN = ["Graphite/Ceramic","Graphite/SiC","SiC/SiC","Simmerring"];
+const CTRLMETHOD = ["Pressure switch / Presostat","Float switch / Pływak","Electronic / Elektroniczne"];
+const IMPELLER = ["Closed / Zamknięty","Semi-open / Półotwarty","Open / Otwarty","Vortex / Wirowy","Single-channel / Jednokanałowy","Multi-channel / Wielokanałowy","Screw / Śrubowy","Grinder / Rozdrabniający"];
+const DISPLAY = ["LCD","LED","None / Brak"];
+const INSTALLPOS = ["Vertical / Pion","Horizontal / Poziom","Vertical/Horizontal / Pion/Poziom"];
+const WORKPOS = ["Vertical / Pion","Horizontal / Poziom","Both / Oba"];
+const DUTY = ["S1","S2","S3","S4","S5","S6","S7","S8"];
+const OUTPHASE = ["Single-phase / Jednofazowe","Three-phase / Trójfazowe","Both / Oba"];
+const MOTORTYPE = ["Synchronous / Synchroniczny","Asynchronous / Asynchroniczny","Both / Oba"];
+const SENSORSIG = ["0–5 V","0–10 V","4–20 mA"];
+const COOLING = ["Natural / Naturalne","Fan / Wentylator"];
+
+// Product type definitions — each is an ordered list of CAT headers and fields
+const TYPES = {
+  surface: {
+    head:["Pompa powierzchniowa","Surface pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalna wysokość ssania","Maximum suction lift","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Maksymalna średnica zanieczyszczeń w medium","Max solids diameter in medium","mm"),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Medium pompowane","Pumped medium"),
+      F("pH wody","Water pH","pH"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Wejście ssące","Suction inlet","inch / cal · DN"),
+      F("Wyjście tłoczne","Discharge outlet","inch / cal · DN"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał wykonania","Construction material","-"),
+      F("Ilość wirników","Number of impellers","-"),
+      SEL("Rodzaj uszczelnienia","Seal type",SEAL),
+      CAT("Konstrukcja","Construction"),
+      YN("Samozasysająca","Self-priming"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  circulation: {
+    head:["Pompa obiegowa","Circulation pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Pobór mocy (P1 min-max)","Power input (P1 min-max)","W"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("EEI","EEI",""),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      F("Ilość biegów / trybów pracy","Number of speeds / operating modes","pcs. / szt."),
+      YN("PWM","PWM"),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Dopuszczalne stężenie glikolu w medium","Permissible glycol content in medium","%"),
+      SEL("Pozycja pracy","Working position",WORKPOS),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Medium pompowane","Pumped medium"),
+      F("pH wody","Water pH","pH"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Średnica przyłącza","Connection diameter","inch / cal · DN"),
+      F("Długość montażowa","Installation length","mm"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał wykonania","Construction material","-"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  deepwell: {
+    head:["Pompa głębinowa","Deep well pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      F("MEI (efektywność hydrauliczna)","MEI (minimum efficiency index)","e.g. ≥ 0.40 / np. ≥ 0,40"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("η (eta) — sprawność silnika","η (eta) — motor efficiency","%"),
+      SEL("Klasa sprawności silnika","Motor efficiency class",IECLASS),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Maksymalne zanurzenie","Maximum submersion depth","m"),
+      SEL("Pozycja pracy","Working position",WORKPOS),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Medium pompowane","Pumped medium"),
+      F("pH wody","Water pH","pH"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Wyjście tłoczne","Discharge outlet","inch / cal · DN"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał wykonania","Construction material","-"),
+      F("Ilość wirników","Number of impellers","-"),
+      SEL("Rodzaj uszczelnienia","Seal type",SEAL),
+      YN("Standard NEMA","NEMA standard"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  submersible: {
+    head:["Pompa zatapialna","Submersible pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Maksymalne zanurzenie","Maximum submersion depth","m"),
+      F("Maksymalna średnica zanieczyszczeń w medium","Max solids diameter in medium","mm"),
+      F("Minimalny poziom wypompowania","Minimum pump-down level","mm"),
+      F("Minimalny poziom zanurzenia","Minimum submersion level","mm"),
+      SEL("Pozycja pracy","Working position",WORKPOS),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Medium pompowane","Pumped medium"),
+      F("pH wody","Water pH","pH"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Wyjście tłoczne","Discharge outlet","inch / cal · DN"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał wykonania","Construction material","-"),
+      SEL("Rodzaj uszczelnienia","Seal type",SEAL),
+      SEL("Typ wirnika","Impeller type",IMPELLER),
+      YN("Pływak","Float switch"),
+      YN("Rozdrabniacz","Cutter / grinder"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  flowswitch: {
+    head:["Wyłącznik przepływowy","Flow switch"],
+    rows:[
+      CAT("Zasilanie i elektryka","Power & electrical"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Dopuszczalny zakres zasilania","Permissible supply range","V"),
+      F("Częstotliwość sieci","Mains frequency","Hz"),
+      F("Stopień ochrony obudowy","Enclosure protection rating","IP"),
+      F("Maksymalna moc pompy","Maximum pump power","kW / HP"),
+      F("Maksymalny prąd pompy","Maximum pump current","A"),
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Ciśnienie załączenia","Switch-on pressure","bar"),
+      F("Zakres regulacji ciśnienia załączenia","Switch-on pressure adjustment range","bar"),
+      F("Ciśnienie wyłączenia","Switch-off pressure","bar"),
+      F("Maksymalne ciśnienie robocze PS max","Max working pressure PS max","bar"),
+      F("Maksymalne ciśnienie testowe PT max","Max test pressure PT max","bar"),
+      F("Minimalny przepływ wykrywający pobór","Min. flow detecting demand","l/min"),
+      F("Maksymalny przepływ","Maximum flow","l/min · m³/h"),
+      F("Dokładność pomiaru ciśnienia czujnika","Sensor pressure measurement accuracy","% / bar"),
+      CAT("Medium pompowane","Pumped medium"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      CAT("Warunki otoczenia","Ambient conditions"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Maksymalna wilgotność otoczenia","Max ambient humidity","% RH"),
+      CAT("Zabezpieczenia","Protections"),
+      YN("Zabezpieczenie przed suchobiegiem","Dry-run protection"),
+      YN("Automatyczny restart po suchobiegu","Auto restart after dry-run"),
+      YN("Zabezpieczenie przeciążeniowe","Overload protection"),
+      YN("Zabezpieczenie przed zablokowaniem pompy","Pump-blocking protection"),
+      YN("Zabezpieczenie przed pracą bez przepływu","No-flow protection"),
+      CAT("Funkcje i obsługa","Functions & operation"),
+      SEL("Wyświetlacz","Display",DISPLAY),
+      YN("Sygnalizacja błędów","Error signalling"),
+      CAT("Przyłącza i wyposażenie","Connections & equipment"),
+      F("Przyłącza","Connections","inch / cal · DN"),
+      SEL("Pozycja instalacji","Installation position",INSTALLPOS),
+      YN("Zawór zwrotny","Check valve"),
+      YN("Możliwa praca ze zbiornikiem","Operation with tank possible"),
+    ]
+  },
+  noflowswitch: {
+    head:["Wyłącznik bez przepływu","No-flow switch"],
+    rows:[
+      CAT("Zasilanie i elektryka","Power & electrical"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Dopuszczalny zakres zasilania","Permissible supply range","V"),
+      F("Częstotliwość sieci","Mains frequency","Hz"),
+      F("Stopień ochrony obudowy","Enclosure protection rating","IP"),
+      F("Maksymalna moc pompy","Maximum pump power","kW / HP"),
+      F("Maksymalny prąd pompy","Maximum pump current","A"),
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Ciśnienie załączenia","Switch-on pressure","bar"),
+      F("Zakres regulacji ciśnienia załączenia","Switch-on pressure adjustment range","bar"),
+      F("Ciśnienie wyłączenia","Switch-off pressure","bar"),
+      F("Maksymalne ciśnienie robocze PS max","Max working pressure PS max","bar"),
+      F("Maksymalne ciśnienie testowe PT max","Max test pressure PT max","bar"),
+      F("Dokładność pomiaru ciśnienia czujnika","Sensor pressure measurement accuracy","% / bar"),
+      CAT("Medium pompowane","Pumped medium"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      CAT("Warunki otoczenia","Ambient conditions"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Maksymalna wilgotność otoczenia","Max ambient humidity","% RH"),
+      CAT("Zabezpieczenia","Protections"),
+      YN("Zabezpieczenie przed suchobiegiem","Dry-run protection"),
+      YN("Automatyczny restart po suchobiegu","Auto restart after dry-run"),
+      YN("Zabezpieczenie przeciążeniowe","Overload protection"),
+      YN("Zabezpieczenie przed zablokowaniem pompy","Pump-blocking protection"),
+      YN("Zabezpieczenie przed pracą bez przepływu","No-flow protection"),
+      CAT("Funkcje i obsługa","Functions & operation"),
+      SEL("Wyświetlacz","Display",DISPLAY),
+      YN("Sygnalizacja błędów","Error signalling"),
+      CAT("Przyłącza i wyposażenie","Connections & equipment"),
+      F("Przyłącze","Connection","inch / cal · DN"),
+      SEL("Pozycja instalacji","Installation position",INSTALLPOS),
+      YN("Możliwa praca ze zbiornikiem","Operation with tank possible"),
+    ]
+  },
+  inverter: {
+    head:["Falownik do pomp","Pump inverter"],
+    rows:[
+      CAT("Zasilanie i elektryka","Power & electrical"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Dopuszczalny zakres napięcia zasilania","Permissible supply voltage range","V"),
+      F("Częstotliwość sieci","Mains frequency","Hz"),
+      F("Napięcie wyjściowe","Output voltage","V"),
+      SEL("Napięcie wyjściowe (liczba faz)","Output voltage (phases)",OUTPHASE),
+      F("Częstotliwość wyjściowa","Output frequency","Hz"),
+      F("Maksymalna moc pompy","Maximum pump power","kW / HP"),
+      F("Maksymalny prąd pompy 1×230 V","Maximum pump current 1×230 V","A"),
+      F("Maksymalny prąd pompy 3×230 V","Maximum pump current 3×230 V","A"),
+      F("Maksymalny prąd pompy 3×400 V","Maximum pump current 3×400 V","A"),
+      F("Sprawność falownika","Inverter efficiency","%"),
+      SEL("Typ obsługiwanego silnika","Supported motor type",MOTORTYPE),
+      F("Moment rozruchowy","Starting torque","%"),
+      F("Zakres regulacji prędkości","Speed control range","1:x"),
+      F("Dokładność utrzymywania prędkości","Speed-holding accuracy","%"),
+      F("Przeciążalność","Overload capacity","% / s"),
+      F("Częstotliwość startowa","Starting frequency","Hz"),
+      F("Częstotliwość nośna PWM","PWM carrier frequency","kHz"),
+      CAT("Czujnik ciśnienia","Pressure sensor"),
+      F("Rodzaj czujnika w zestawie","Sensor type included","-"),
+      F("Zakres pomiarowy czujnika","Sensor measuring range","bar"),
+      SEL("Typ sygnału czujnika","Sensor signal type",SENSORSIG),
+      F("Maksymalne ciśnienie robocze PS max","Max working pressure PS max","bar"),
+      F("Maksymalne ciśnienie testowe PT max","Max test pressure PT max","bar"),
+      F("Dokładność pomiaru ciśnienia","Pressure measurement accuracy","% FS / bar"),
+      F("Dopuszczalny zakres temperatury medium","Permissible medium temp. range","°C"),
+      F("Długość przewodu czujnika w zestawie","Sensor cable length included","cm"),
+      F("Maksymalna długość przedłużenia przewodu czujnika","Max sensor cable extension length","m"),
+      CAT("Przyłącza i komunikacja","Connections & communication"),
+      YN("Wyjście przekaźnikowe","Relay output"),
+      YN("Programowalne wejścia","Programmable inputs"),
+      YN("Interfejs komunikacyjny Modbus","Modbus communication interface"),
+      YN("Możliwość pracy wielopompowej","Multi-pump operation capability"),
+      F("Sterowanie kaskadowe","Cascade control","max no. of inverters / maks. liczba falowników"),
+      CAT("Przewody i instalacja","Cabling & installation"),
+      F("Minimalny przekrój przewodu silnikowego","Min. motor cable cross-section","mm²"),
+      F("Maksymalna długość przewodu silnikowego","Max motor cable length","m"),
+      F("Zalecany filtr EMC","Recommended EMC filter",""),
+      SEL("Sposób chłodzenia","Cooling method",COOLING),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Stopień ochrony obudowy","Enclosure protection rating","IP"),
+      F("Maksymalna wilgotność otoczenia","Max ambient humidity","% RH"),
+      F("Maksymalna wysokość instalacji","Max installation altitude","m a.s.l. / m n.p.m."),
+      F("Dopuszczalne wibracje","Permissible vibration","m/s² (G)"),
+      CAT("Zabezpieczenia","Protections"),
+      YN("Zabezpieczenie przed suchobiegiem","Dry-run protection"),
+      YN("Automatyczny restart po suchobiegu","Auto restart after dry-run"),
+      YN("Zabezpieczenie przeciążeniowe","Overload protection"),
+      YN("Zabezpieczenie przed zanikiem fazy","Phase-loss protection"),
+      YN("Zabezpieczenie przed zmianą kolejności faz","Phase-sequence protection"),
+      YN("Zabezpieczenie nadnapięciowe","Overvoltage protection"),
+      YN("Zabezpieczenie podnapięciowe","Undervoltage protection"),
+      YN("Zabezpieczenie przed zwarciem","Short-circuit protection"),
+      YN("Zabezpieczenie przed przegrzaniem","Overheating protection"),
+      YN("Alarm wysokiego ciśnienia","High-pressure alarm"),
+      CAT("Funkcje i obsługa","Functions & operation"),
+      SEL("Wyświetlacz","Display",DISPLAY),
+      YN("Sygnalizacja błędów","Error signalling"),
+      YN("Historia błędów","Error history"),
+      YN("Licznik godzin pracy","Operating-hours counter"),
+      YN("Regulator PID","PID controller"),
+      YN("Tryb stałego ciśnienia","Constant-pressure mode"),
+      YN("Tryb stałej prędkości","Constant-speed mode"),
+      YN("Automatyczne oszczędzanie energii","Automatic energy saving"),
+      YN("Blokada parametrów","Parameter lock"),
+      YN("Zabezpieczenie hasłem","Password protection"),
+      CAT("Parametry mechaniczne","Mechanical parameters"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      F("Wymiary (wys. × szer. × gł.)","Dimensions (H × W × D)","mm"),
+      F("Masa","Weight","kg"),
+    ]
+  },
+  sanitary: {
+    head:["Pompa sanitarna (toaletowa)","Sanitary pump (WC)"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      F("Maksymalna długość tłoczenia w poziomie","Max horizontal discharge length","m"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      F("Stopień ochrony pompy","Pump protection rating","IP"),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Sterowanie","Control"),
+      SEL("Metoda sterowania","Control method",CTRLMETHOD),
+      F("Poziom załączenia","Switch-on level","mm"),
+      F("Poziom wyłączenia","Switch-off level","mm"),
+      CAT("Układ pompujący","Pumping system"),
+      YN("Rozdrabniacz","Cutter / grinder"),
+      F("Materiał wirnika","Impeller material","-"),
+      F("Maksymalna średnica zanieczyszczeń","Max solids diameter","mm"),
+      SEL("Rodzaj uszczelnienia","Seal type",SEAL_SAN),
+      CAT("Budowa","Construction"),
+      F("Pojemność zbiornika na medium","Medium tank capacity","l"),
+      F("Materiał zbiornika na medium","Medium tank material","-"),
+      YN("Filtr węglowy","Carbon filter"),
+      YN("Wbudowany zawór zwrotny","Built-in check valve"),
+      CAT("Przyłącza","Connections"),
+      F("Liczba przyłączy","Number of connections","pcs. / szt."),
+      F("Średnice przyłączy","Connection diameters","mm / inch"),
+      F("Przyłącze tłoczne","Discharge connection","mm / inch"),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Temperatura medium pracy ciągłej","Continuous-duty medium temperature","°C"),
+      F("Chwilowa maksymalna temperatura medium","Short-term max medium temperature","°C"),
+      F("Maksymalny czas pracy z maksymalną temperaturą medium","Max operating time at max medium temperature","s"),
+      F("Maksymalna temperatura otoczenia","Max ambient temperature","°C"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      F("Czas opróżnienia zbiornika","Tank emptying time","s"),
+      F("Maks. liczba cykli","Max number of cycles","cycles/h · cykli/h"),
+      CAT("Medium pompowane","Pumped medium"),
+      F("pH wody","Water pH","pH"),
+      CAT("Zastosowanie","Application"),
+      YN("WC","Toilet (WC)"),
+      YN("Umywalka","Sink"),
+      YN("Prysznic","Shower"),
+      YN("Wanna","Bathtub"),
+      YN("Pralka","Washing machine"),
+      YN("Zmywarka","Dishwasher"),
+      CAT("Zawartość zestawu","Kit contents"),
+      F("Zawartość zestawu (wyposażenie, akcesoria)","Kit contents (equipment, accessories)","-"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  actuatorvalve: {
+    head:["Zawór z siłownikiem","Valve with actuator"],
+    rows:[
+      CAT("Siłownik — dane techniczne","Actuator — technical data"),
+      F("Napięcie zasilania / napięcie wejściowe","Supply voltage / input voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Moc","Power","W"),
+      F("Prąd","Current","A"),
+      F("Stopień ochrony","Protection rating","IP"),
+      F("Zakres temperatur otoczenia","Ambient temperature range","°C"),
+      F("Czas zamykania / otwierania","Closing / opening time","s"),
+      F("Kąt obrotu","Rotation angle","°"),
+      F("Moment obrotowy silnika","Motor torque","Nm"),
+      CAT("Zawór — dane techniczne","Valve — technical data"),
+      F("Maksymalne ciśnienie robocze PS max","Max working pressure PS max","bar"),
+      F("Maksymalne ciśnienie testowe PT max","Max test pressure PT max","bar"),
+      F("Maksymalny przepływ","Maximum flow","l/min"),
+      F("KVS","KVS","m³/h"),
+      F("Zakres temperatur cieczy / medium","Liquid / medium temperature range","°C"),
+      F("Maksymalne stężenie glikolu","Max glycol content","%"),
+      F("Przyłącze","Connection","e.g. 1″ F / 1″ M · np. 1”GW/GZ"),
+      F("Materiał obudowy","Housing material","-"),
+      F("Materiał korpusu zaworu","Valve body material","-"),
+      SEL("Materiał pierścienia uszczelniającego","Sealing ring material",GASKET),
+      YN("Sterowanie ręczne","Manual override"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / rysunek techniczny","Diagram / technical drawing"),
+    ]
+  },
+  thermovalve: {
+    head:["Zawór termostatyczny","Thermostatic valve"],
+    rows:[
+      CAT("Dane techniczne","Technical data"),
+      F("Zakres temperatur pracy","Operating temperature range","°C"),
+      F("Maksymalna temperatura pracy","Max operating temperature","°C"),
+      F("Zalecane ciśnienie pracy","Recommended working pressure","bar"),
+      F("Maksymalne ciśnienie robocze PS max","Max working pressure PS max","bar"),
+      F("Maksymalne ciśnienie testowe PT max","Max test pressure PT max","bar"),
+      F("Przepływ KVS","KVS flow coefficient","m³/h"),
+      F("Przyłącza","Connections","inch / cale"),
+      F("Materiał korpusu zaworu","Valve body material","-"),
+      SEL("Uszczelka","Gasket",GASKET),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / rysunek techniczny","Diagram / technical drawing"),
+    ]
+  },
+  tank: {
+    head:["Zbiornik (przeponowy)","Tank (diaphragm vessel)"],
+    rows:[
+      CAT("Parametry techniczne","Technical parameters"),
+      F("Pojemność zbiornika (dm³)","Tank capacity (dm³)","dm³"),
+      F("Rzeczywista pojemność wewnętrzna zbiornika (dm³)","Actual internal volume of the tank (dm³)","dm³"),
+      F("Użytkowa pojemność zbiornika (dm³)","Usable volume of the tank (dm³)","dm³"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie próbne (PT max)","Max test pressure (PT max)","bar"),
+      F("Ciśnienie wstępne powietrza","Air pre-charge pressure","bar"),
+      F("Przyłącze","Connection","inch / cale"),
+      F("Dopuszczalny zakres temperatury cieczy","Permissible liquid temperature range","°C"),
+      F("Dopuszczalny zakres temperatury otoczenia","Permissible ambient temperature range","°C"),
+      CAT("Membrana","Membrane"),
+      SEL("Membrana","Membrane type",MEMBRANE_TYPE),
+      SEL("Materiał membrany","Membrane material",MEMBRANE_MAT),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / rysunek techniczny","Diagram / technical drawing"),
+    ]
+  },
+  filterunit: {
+    head:["Filtr / separator / osadnik","Filter / separator / sludge trap"],
+    rows:[
+      CAT("Dane techniczne","Technical data"),
+      F("Przyłącza","Connections","inch / cale"),
+      F("Maksymalne ciśnienie pracy PS max","Max working pressure PS max","bar"),
+      F("Maksymalne ciśnienie testowe PT max","Max test pressure PT max","bar"),
+      F("Zakres temperatur cieczy / medium","Liquid / medium temperature range","°C"),
+      F("Filtracja","Filtration rating","µm"),
+      F("Maksymalny przepływ","Maximum flow","l/min"),
+      F("Siła magnesu","Magnet strength","Gauss"),
+      F("Materiał obudowy","Housing material","-"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / rysunek techniczny","Diagram / technical drawing"),
+    ]
+  },
+  enginepump: {
+    head:["Motopompa","Engine-driven pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalna wysokość ssania","Maximum suction lift","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      F("Maksymalna średnica zanieczyszczeń","Max solids diameter","mm"),
+      CAT("Silnik","Engine"),
+      SEL("Typ silnika","Engine type",ENGINETYPE),
+      F("Pojemność skokowa","Engine displacement","cm³"),
+      F("Moc silnika","Engine power","kW / HP"),
+      SEL("Rodzaj paliwa","Fuel type",FUEL),
+      F("Pojemność zbiornika paliwa","Fuel tank capacity","l"),
+      F("Rodzaj oleju silnikowego (4-suw)","Engine oil type (4-stroke)","-"),
+      F("Ilość oleju silnikowego (4-suw)","Engine oil quantity (4-stroke)","l"),
+      F("Prędkość obrotowa","Rotational speed","rpm · obr./min"),
+      F("Zużycie paliwa","Fuel consumption","l/h"),
+      F("Czas pracy na pełnym zbiorniku","Run time on full tank","h"),
+      YN("Zabezpieczenie przed poziomem oleju","Oil level protection"),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Wejście ssące","Suction inlet","inch / cal · DN"),
+      F("Wyjście tłoczne","Discharge outlet","inch / cal · DN"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał korpusu","Body material","-"),
+      F("Materiał wirnika","Impeller material","-"),
+      F("Ilość wirników","Number of impellers","-"),
+      SEL("Rodzaj uszczelnienia","Seal type",SEAL),
+      CAT("Konstrukcja","Construction"),
+      YN("Samozasysająca","Self-priming"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  poolpump: {
+    head:["Pompa basenowa","Pool pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalna wysokość ssania","Maximum suction lift","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("pH wody","Water pH","pH"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Wejście ssące","Suction inlet","inch / cal · DN"),
+      F("Wyjście tłoczne","Discharge outlet","inch / cal · DN"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał wykonania","Construction material","-"),
+      F("Ilość wirników","Number of impellers","-"),
+      SEL("Rodzaj uszczelnienia","Seal type",SEAL),
+      CAT("Konstrukcja","Construction"),
+      YN("Samozasysająca","Self-priming"),
+      F("Maksymalna średnica zanieczyszczeń","Max solids diameter","mm"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+  oilpump: {
+    head:["Pompa olejowa","Oil pump"],
+    rows:[
+      CAT("Parametry hydrauliczne","Hydraulic parameters"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","m³/h"),
+      F("Maksymalna wydajność (Q max)","Maximum flow (Q max)","l/min"),
+      F("Minimalna wysokość podnoszenia (H min)","Minimum head (H min)","m"),
+      F("Maksymalna wysokość podnoszenia (H max)","Maximum head (H max)","m"),
+      F("Maksymalna wysokość ssania","Maximum suction lift","m"),
+      F("Maksymalne ciśnienie robocze (PS max)","Max working pressure (PS max)","bar"),
+      F("Maksymalne ciśnienie testowe (PT max)","Max test pressure (PT max)","bar"),
+      CAT("Silnik i elektryka","Motor & electrical"),
+      F("Moc P1","Power P1","kW"),
+      F("Moc P2","Power P2","kW"),
+      F("Napięcie zasilania","Supply voltage","V"),
+      F("Częstotliwość zasilania","Supply frequency","Hz"),
+      F("Prąd znamionowy","Rated current","A"),
+      F("Prąd rozruchowy","Starting current","A"),
+      F("Prędkość obrotowa (RPM)","Rotational speed (RPM)","rpm · obr./min"),
+      F("Klasa izolacji silnika","Motor insulation class","-"),
+      F("Stopień ochrony silnika","Motor protection rating","IP"),
+      SEL("Rodzaj pracy","Duty type",DUTY),
+      CAT("Warunki pracy","Operating conditions"),
+      F("Dopuszczalny zakres temperatur medium","Permissible medium temp. range","°C"),
+      F("Dopuszczalny zakres temperatur otoczenia","Permissible ambient temp. range","°C"),
+      F("Zakres lepkości medium","Medium viscosity range","cSt · mm²/s"),
+      CAT("Przyłącza hydrauliczne","Hydraulic connections"),
+      F("Wejście ssące","Suction inlet","inch / cal · DN"),
+      F("Wyjście tłoczne","Discharge outlet","inch / cal · DN"),
+      CAT("Materiały wykonania","Construction materials"),
+      F("Materiał wykonania korpusu","Body construction material","-"),
+      F("Materiał wirnika / łopatek","Impeller / vane material","-"),
+      SEL("Materiał uszczelnienia","Sealing material",GASKET),
+      CAT("Konstrukcja","Construction"),
+      YN("Samozasysająca","Self-priming"),
+      F("Maksymalna średnica zanieczyszczeń","Max solids diameter","mm"),
+      F("Poziom hałasu","Noise level","dB(A)"),
+      YN("Bypass","Bypass"),
+      CAT("Dokumentacja techniczna","Technical documentation"),
+      FILE("Schemat / przekrój pompy","Diagram / pump cross-section"),
+    ]
+  },
+};
+
+let rowId = 0;
+function attrCell(f){
+  return `<td class="attr">${f.en}<br><span style="color:#999;font-size:11px;">${f.pl}</span></td>`;
+}
+function row(f){
+  rowId++;
+  const id="f"+rowId;
+  if(f.t==="cat"){
+    return `<tr class="cat-row"><td colspan="4">${f.en} <small>/ ${f.pl}</small></td></tr>`;
+  }
+  if(f.t==="note"){
+    return `<tr class="note-row"><td colspan="4">${f.en}<br><span class="en">${f.pl}</span></td></tr>`;
+  }
+  if(f.t==="mode"){
+    return `<tr>${attrCell(f)}
+      <td class="val mode-cell">
+        <span class="qh">Q</span><input type="text" class="qin"><span class="qhu">m³/h</span>
+        <span class="qh">H</span><input type="text" class="hin"><span class="qhu">m</span>
+      </td>
+      <td class="unit">${f.unit}</td>
+      <td class="note"><input type="text"></td></tr>`;
+  }
+  if(f.t==="file"){
+    return `<tr>${attrCell(f)}<td class="val filecell" colspan="3">
+      <input class="filecell-input" type="file" accept="image/*,.pdf" onchange="previewFile(this)">
+      <span class="filecell-hint" style="font-size:11px;color:#888;">(upload a JPG/PNG image to embed it in the printout; attach PDF separately / wgraj obrazek JPG/PNG)</span>
+      <div class="filepreview" style="margin-top:8px;"></div>
+    </td></tr>`;
+  }
+  if(f.t==="radio"){
+    return `<tr>${attrCell(f)}
+      <td class="val radio-cell">
+        <label><input type="radio" name="${id}" value="Tak"> Yes / Tak</label>
+        <label><input type="radio" name="${id}" value="Nie"> No / Nie</label>
+      </td>
+      <td class="unit"></td>
+      <td class="note"><input type="text"></td></tr>`;
+  }
+  if(f.t==="select"){
+    const opts = ['<option value=""></option>'].concat(f.opts.map(o=>`<option value="${o}">${o}</option>`)).join("");
+    return `<tr>${attrCell(f)}
+      <td class="val"><select>${opts}</select></td>
+      <td class="unit">${f.unit}</td>
+      <td class="note"><input type="text"></td></tr>`;
+  }
+  // text
+  return `<tr>${attrCell(f)}
+    <td class="val"><input type="text"></td>
+    <td class="unit">${f.unit}</td>
+    <td class="note"><input type="text"></td></tr>`;
+}
+
+function render(){
+  const t=document.getElementById("ptype").value;
+  const tbody=document.getElementById("tbody");
+  const table=document.getElementById("spec");
+  const actions=document.getElementById("actions");
+  const tb=document.getElementById("typebox");
+  tbody.innerHTML=""; rowId=0;
+
+  if(!t){ table.classList.add("hidden"); actions.classList.add("hidden"); tb.setAttribute("data-selected",""); return; }
+
+  const sel=document.querySelector("#ptype option:checked").textContent;
+  tb.setAttribute("data-selected","Type / Rodzaj: "+sel);
+
+  const def=TYPES[t];
+  let html=`<tr class="type-row"><td colspan="4">${def.head[1]} <small>/ ${def.head[0]}</small></td></tr>`;
+  def.rows.forEach(f=> html+=row(f));
+  tbody.innerHTML=html;
+  table.classList.remove("hidden");
+  actions.classList.remove("hidden");
+}
+
+function previewFile(input){
+  const box=input.parentElement.querySelector(".filepreview");
+  box.innerHTML="";
+  const file=input.files[0];
+  if(!file) return;
+  if(file.type.startsWith("image/")){
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file);
+    img.style.maxWidth="320px"; img.style.maxHeight="260px";
+    img.style.border="1px solid #ccc"; img.style.borderRadius="4px";
+    box.appendChild(img);
+  } else {
+    box.innerHTML=`<span style="font-size:12px;color:#444;">📎 ${file.name} — PDF/other file; attach separately / dołącz osobno</span>`;
+  }
+}
+
+function printDoc(){
+  const orig=document.title;
+  document.title="specyfikacja_"+safeName();
+  window.print();
+  setTimeout(()=>{ document.title=orig; },500);
+}
+
+function safeName(){
+  let m=(document.getElementById("model").value||"").trim();
+  m=m.replace(/[^\p{L}\p{N}\-_. ]/gu,"").replace(/\s+/g,"_");
+  return m||"produkt";
+}
+
+function exportCSV(){
+  const sel=document.querySelector("#ptype option:checked").textContent;
+  const rows=[["Product type / Rodzaj produktu",sel],["",""],["Category/Attribute","Value","Unit","Notes"]];
+  document.querySelectorAll("#tbody tr").forEach(tr=>{
+    if(tr.classList.contains("type-row")||tr.classList.contains("cat-row")){
+      rows.push(["# "+tr.textContent.trim(),"","",""]); return;
+    }
+    if(tr.classList.contains("note-row")){ return; }
+    const attr=tr.querySelector("td.attr")?tr.querySelector("td.attr").innerText.replace(/\s+/g," ").trim():"";
+    let val="",unit="",note="";
+    // Q/H dual-value row
+    const qin=tr.querySelector("td.val .qin"), hin=tr.querySelector("td.val .hin");
+    if(qin||hin){
+      const q=(qin&&qin.value.trim())||"", h=(hin&&hin.value.trim())||"";
+      if(q||h){ val="Q="+q+" m3/h; H="+h+" m"; }
+      const nt=tr.querySelector("td.note input[type=text]");
+      if(nt) note=nt.value;
+      const uu=tr.querySelector("td.unit"); if(uu) unit=uu.textContent.trim();
+      rows.push([attr,val,unit,note]); return;
+    }
+    const radios=tr.querySelectorAll("input[type=radio]:checked");
+    if(radios.length) val=radios[0].value;
+    const selEl=tr.querySelector("td.val select");
+    if(selEl) val=selEl.value;
+    const files=tr.querySelector("input[type=file]");
+    if(files&&files.files.length) val=files.files[0].name;
+    const texts=tr.querySelectorAll('td input[type=text]');
+    // value text input is inside td.val; note input inside td.note
+    const valText=tr.querySelector("td.val input[type=text]");
+    const noteText=tr.querySelector("td.note input[type=text]");
+    if(valText) val=valText.value;
+    if(noteText) note=noteText.value;
+    const u=tr.querySelector("td.unit"); if(u) unit=u.textContent.trim();
+    rows.push([attr,val,unit,note]);
+  });
+  let csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="specyfikacja_"+safeName()+".csv";
+  a.click();
+}
+</script>
+</body>
+</html>
